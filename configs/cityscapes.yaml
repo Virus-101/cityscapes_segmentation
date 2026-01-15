@@ -1,0 +1,70 @@
+# Cityscapes Semantic Segmentation Configuration
+# ===============================================
+# Default training configuration for RTX 4050 (6GB VRAM)
+
+# Dataset
+data_dir: /path/to/cityscapes  # UPDATE THIS!
+
+# Model - Options: bisenetv2, fpn_resnet18, unet_resnet18, unet_resnet34,
+#                  deeplabv3_resnet18, deeplabv3_resnet34, pspnet_resnet18, efficientnet_b0
+model: unet_resnet18
+
+# Training
+epochs: 100
+batch_size: 4
+learning_rate: 0.01
+weight_decay: 0.0001
+num_workers: 4
+
+# Image settings (reduce for less VRAM)
+crop_height: 512
+crop_width: 512
+
+# Optimization
+use_amp: true  # Automatic mixed precision
+optimizer: sgd
+momentum: 0.9
+
+# Learning rate schedule
+scheduler: polynomial
+poly_power: 0.9
+
+# Loss weights
+ce_weight: 0.5
+dice_weight: 0.5
+
+# Checkpointing
+save_every: 10
+output_dir: runs/segmentation
+
+# Data augmentation
+augmentation:
+  horizontal_flip: 0.5
+  brightness_contrast: 0.2
+  hue_saturation: 0.1
+  gaussian_noise: 0.1
+
+# Classes (19 Cityscapes classes)
+num_classes: 19
+ignore_index: 255
+
+class_names:
+  - road
+  - sidewalk
+  - building
+  - wall
+  - fence
+  - pole
+  - traffic light
+  - traffic sign
+  - vegetation
+  - terrain
+  - sky
+  - person
+  - rider
+  - car
+  - truck
+  - bus
+  - train
+  - motorcycle
+  - bicycle

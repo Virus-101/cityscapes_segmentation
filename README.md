@@ -2,7 +2,7 @@
 
 Complete semantic segmentation training pipeline for Cityscapes dataset, optimized for RTX 4050 (6GB VRAM).
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 cityscapes_segmentation/
@@ -23,7 +23,7 @@ cityscapes_segmentation/
 └── README.md                      # This file
 ```
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Step 1: Install Dependencies
 
@@ -116,7 +116,7 @@ python inference.py --weights ... --source image.jpg --legend
 
 ---
 
-## 📊 Dataset Information
+## Dataset Information
 
 | Property | Value |
 |----------|-------|
@@ -152,7 +152,7 @@ python inference.py --weights ... --source image.jpg --legend
 
 ---
 
-## 🤖 Available Models
+## Available Models
 
 | Model | Parameters | VRAM | Speed | mIoU (expected) |
 |-------|------------|------|-------|-----------------|
@@ -168,7 +168,7 @@ python inference.py --weights ... --source image.jpg --legend
 
 ---
 
-## ⚙️ Training Options
+## Training Options
 
 ```bash
 python train.py --help
@@ -206,7 +206,7 @@ python train.py --data_dir ~/datasets/cityscapes --resume runs/segmentation/.../
 
 ---
 
-## 📈 Expected Results
+## Expected Results
 
 After training on Cityscapes with U-Net ResNet18:
 
@@ -223,7 +223,7 @@ Training time on RTX 4050:
 
 ---
 
-## 🔧 Troubleshooting
+## Troubleshooting
 
 ### Out of Memory (OOM)
 
@@ -260,7 +260,7 @@ python train.py --model bisenetv2
 
 ---
 
-## 🚗 Autonomous Driving Integration
+## Autonomous Driving Integration
 
 The segmentation output is useful for:
 
@@ -286,7 +286,7 @@ def get_obstacle_mask(segmentation):
 
 ---
 
-## 📤 Export for Deployment
+## Export for Deployment
 
 ```python
 import torch
@@ -310,7 +310,7 @@ torch.onnx.export(
 
 ---
 
-## 🔗 Resources
+## Resources
 
 - [Cityscapes Dataset](https://www.cityscapes-dataset.com/)
 - [Cityscapes Benchmark](https://www.cityscapes-dataset.com/benchmarks/)
@@ -318,7 +318,7 @@ torch.onnx.export(
 
 ---
 
-## 📝 Next Steps
+## Next Steps
 
 After training segmentation, integrate with:
 1. **Object Detection (BDD100K)** - Detect and classify objects
